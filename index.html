@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="color-scheme" content="light">
+  <title>开源发版说明</title>
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="release.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 3.8 5.3v6.2c0 4.4 3.4 8.2 8.2 10.5 4.8-2.3 8.2-6.1 8.2-10.5V5.3L12 2Z"/><path d="m8.5 11.7 2.4 2.5 4.9-5"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6"/><path d="M9 9a3 3 0 1 1 4.8 2.4c-1.3.9-1.8 1.2-1.8 2.6M12 17.2h.01"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="2" y="3.5" width="20" height="17" rx="3.5"/><path d="m6 8.5 3.5 3.5L6 15.5M12 15.5h5"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M13.5 2H6.8A2.8 2.8 0 0 0 4 4.8v14.4A2.8 2.8 0 0 0 6.8 22h10.4a2.8 2.8 0 0 0 2.8-2.8V8.5L13.5 2Z"/><path d="M13 2v5a2 2 0 0 0 2 2h5M8 12.5h8M8 16.5h6"/></symbol>
+    <symbol id="i-sample" viewBox="0 0 24 24"><path d="M8 5H6.5A2.5 2.5 0 0 0 4 7.5V19a2.5 2.5 0 0 0 2.5 2.5h11A2.5 2.5 0 0 0 20 19V7.5A2.5 2.5 0 0 0 17.5 5H16M8.5 11.5h7M8.5 16h4.5"/><rect x="8" y="2.5" width="8" height="5" rx="2"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 14a1.8 1.8 0 0 0 2 1.5h8a1.8 1.8 0 0 0 2-1.5l1-14M10 10v7M14 10v7"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M10.2 4.7c1.1 5.9 2.8 7.7 8.6 8.7-5.8 1-7.5 2.8-8.6 8.6-1.1-5.8-2.8-7.6-8.7-8.6 5.9-1 7.6-2.8 8.7-8.7ZM19 1.8v6.4m-3.2-3.2h6.4"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1.5 12s3.8-7.2 10.5-7.2S22.5 12 22.5 12 18.7 19.2 12 19.2 1.5 12 1.5 12Z"/><circle cx="12" cy="12" r="3.2"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12.5" height="13" rx="2.5"/><path d="M15.5 5.5V5A2.5 2.5 0 0 0 13 2.5H5.5A2.5 2.5 0 0 0 3 5v7.5A2.5 2.5 0 0 0 5.5 15H6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 2.5V15m-5-5 5 5 5-5M3 15v3.5A2.5 2.5 0 0 0 5.5 21h13a2.5 2.5 0 0 0 2.5-2.5V15"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="wrap bar-inner">
+      <div class="brand"><img src="assets/mark.svg" alt="" width="40" height="40">开源发版说明</div>
+      <div class="utilities">
+        <span class="private"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>本地处理，内容不上传</span>
+        <button id="help" class="quiet" type="button" aria-haspopup="dialog">
+          <svg class="icon" aria-hidden="true"><use href="#i-help"/></svg>使用说明
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <h1>一键生成<span>发版说明</span></h1>
+        <p>粘贴 Git 提交记录，<span>自动归类新功能、修复和其他改动。</span></p>
+      </div>
+      <img class="plane" src="assets/plane.svg" alt="">
+    </div>
+
+    <div class="workspace">
+      <section class="panel" aria-labelledby="input-title">
+        <div class="panel-head">
+          <h2 id="input-title"><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg><label for="input">提交记录</label></h2>
+          <button type="button" class="sample" id="sample"><svg class="icon" aria-hidden="true"><use href="#i-sample"/></svg>填入示例</button>
+        </div>
+        <div class="editor field">
+          <textarea id="input" aria-describedby="error" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="在此粘贴 git log 或逐行输入提交说明…&#10;&#10;feat: 新增深色模式&#10;fix: 修复列表重复加载的问题&#10;docs: 更新使用说明"></textarea>
+          <div class="editor-info">
+            <span id="lines">0 行</span>
+            <span id="error" role="alert"></span>
+            <button type="button" class="quiet" id="clear" disabled><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg>清空</button>
+          </div>
+        </div>
+        <button type="button" class="action primary" id="generate">
+          <svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg>生成
+          <kbd id="shortcut" aria-hidden="true"></kbd>
+        </button>
+      </section>
+
+      <section class="panel" id="result" aria-labelledby="output-title">
+        <div class="panel-head">
+          <h2 id="output-title"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>生成结果</h2>
+          <div class="switcher" role="group" aria-label="查看方式">
+            <button id="preview-mode" type="button" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg>预览</button>
+            <button id="source-mode" type="button" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>源码</button>
+          </div>
+        </div>
+        <div class="field output">
+          <div id="empty">
+            <img src="assets/paper.svg" width="160" height="130" alt="">
+            <strong>等待生成</strong>
+            <p>生成的发版说明会显示在这里</p>
+          </div>
+          <div id="preview" tabindex="0" aria-label="发版说明预览" role="region" hidden></div>
+          <textarea id="source" aria-label="Markdown 源码" spellcheck="false" readonly hidden></textarea>
+        </div>
+        <div class="actions">
+          <button type="button" class="action secondary" id="copy" disabled><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>复制</button>
+          <button type="button" class="action secondary" id="download" disabled><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>下载 Markdown</button>
+        </div>
+      </section>
+    </div>
+    <noscript>请先在浏览器中启用 JavaScript，再使用发版说明生成器。</noscript>
+  </main>
+
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="panel-head">
+      <h2 id="guide-title">使用说明</h2>
+      <button id="close" type="button" class="quiet" aria-label="关闭使用说明" autofocus><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <ol>
+      <li><strong>粘贴提交记录</strong><p>可以粘贴 <code>git log</code> 或 <code>git log --oneline</code> 的输出，也可以每行输入一条说明。标准日志只取每次提交的标题。</p></li>
+      <li><strong>点击「生成」</strong><p>按提交类型或开头的关键词分类。例如 <code>feat:</code> 和「新增」归为新功能，<code>fix:</code> 和「修复」归为修复。其余归入其他改动。没有内容的分类显示「无」。</p></li>
+      <li><strong>检查并导出</strong><p>在「预览」和「源码」间切换，核对分类。点击「复制」可复制完整的 Markdown 文本，也可以直接下载文件。</p></li>
+    </ol>
+    <p class="privacy-note"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>所有处理均在当前浏览器内完成。</p>
+  </dialog>
+  <div id="status" role="status" aria-atomic="true"></div>
+</body>
+</html>
